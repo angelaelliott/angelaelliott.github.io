@@ -1,0 +1,244 @@
+/* ==========================================================
+   Angela Elliott — Portfolio
+   Brand tokens match the resume (resume-design-source.html)
+   ========================================================== */
+:root {
+  --bg: #dedfe1;        /* soft gray page */
+  --card: #e8e9ea;      /* slightly lighter for cards */
+  --ink: #2a2a27;       /* main text */
+  --soft: #4a4a46;      /* secondary text */
+  --mute: #7a7a75;      /* labels, star */
+  --line: #2a2a27;      /* section rules */
+  --ph: #cfd0d2;        /* image placeholders */
+  --max: 1080px;
+  --gutter: clamp(16px, 5vw, 56px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- Shared type ---------- */
+.label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--mute);
+}
+.title {
+  font-family: "Archivo Black", sans-serif;
+  letter-spacing: 0.26em; text-transform: uppercase;
+}
+
+/* Section heading: rule underneath, star above its right end */
+h2.section-head {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 15px; font-weight: 400;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1.2px solid var(--line);
+  padding-bottom: 8px; margin-bottom: 32px;
+}
+.star { width: 13px; height: 13px; fill: var(--mute); flex: none; }
+
+section { padding: 72px 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+.nav .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 64px;
+}
+.nav .mark {
+  font-family: "Archivo Black", sans-serif; font-size: 15px;
+  letter-spacing: 0.18em; text-decoration: none;
+}
+.nav ul { list-style: none; display: flex; gap: 28px; }
+.nav ul a {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; text-decoration: none; color: var(--soft);
+}
+.nav ul a:hover { color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 96px 0 72px; }
+.hero .first {
+  font-weight: 300; font-size: clamp(26px, 4.4vw, 44px);
+  letter-spacing: 0.28em; line-height: 1; margin-bottom: 8px;
+}
+.hero .last {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(54px, 10.5vw, 112px);
+  line-height: 0.92; letter-spacing: 0.01em; color: #33332f;
+  transform: scaleX(1.12); transform-origin: left;
+  display: inline-block;
+}
+.hero .title { font-size: clamp(12px, 1.5vw, 15px); margin: 36px 0 14px; }
+.hero .intro { max-width: 34em; color: var(--soft); font-size: 19px; }
+.hero .cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block; padding: 12px 22px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; border: 1.2px solid var(--ink); border-radius: 2px;
+}
+.btn.solid { background: var(--ink); color: var(--bg); }
+.btn:hover { opacity: 0.85; }
+
+/* ---------- Projects ---------- */
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.card {
+  background: var(--card); text-decoration: none;
+  display: flex; flex-direction: column;
+  transition: transform .2s ease;
+}
+a.card:hover { transform: translateY(-3px); }
+.thumb {
+  aspect-ratio: 4 / 3; background: var(--ph);
+  display: grid; place-items: center;
+  color: var(--mute); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.card .body { padding: 20px 20px 24px; }
+.card h3 { font-size: 18px; font-weight: 700; line-height: 1.3; margin: 6px 0 8px; }
+.card p { font-size: 15px; color: var(--soft); }
+.card .more { margin-top: 14px; display: inline-block; }
+
+/* ---------- Visual work ---------- */
+.gallery-group + .gallery-group { margin-top: 40px; }
+.gallery-group .label { margin-bottom: 14px; display: block; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery .thumb { aspect-ratio: 1; }
+
+.gallery-caption { display: block; margin: -16px 0 14px; }
+.photo-intro { max-width: 40em; margin-bottom: 28px; }
+.photo-intro h3 { font-size: 22px; font-weight: 700; line-height: 1.25; margin: 6px 0 10px; }
+.photo-intro p { color: var(--soft); }
+.more { display: inline-block; margin-top: 14px; }
+
+/* ---------- Video ---------- */
+.video { aspect-ratio: 16 / 9; background: var(--ph); }
+.video .thumb { height: 100%; aspect-ratio: auto; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.feature { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
+.feature h3 { font-size: 22px; font-weight: 700; line-height: 1.25; margin: 6px 0 10px; }
+.feature p { color: var(--soft); }
+.subhead {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  margin: 48px 0 14px; flex-wrap: wrap;
+}
+.link { text-decoration: none; color: var(--ink); }
+.link:hover { text-decoration: underline; }
+.video-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ---------- Project showcase (screens) ---------- */
+.screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 760px; }
+.screens figure { margin: 0; }
+.screens .thumb { aspect-ratio: 9 / 19.5; border-radius: 18px; }
+.screens figcaption { margin-top: 10px; text-align: center; }
+.proto { aspect-ratio: 1440 / 1024; max-width: 900px; background: var(--ph); }
+.proto iframe { width: 100%; height: 100%; border: 0; }
+.proto .thumb { height: 100%; aspect-ratio: auto; }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; }
+.about-grid p + p { margin-top: 16px; }
+.facts { list-style: none; }
+.facts li { padding: 12px 0; border-bottom: 1px solid #c4c5c7; }
+.facts li:first-child { padding-top: 0; }
+.facts b { display: block; font-size: 15px; }
+
+/* ---------- Contact ---------- */
+.contact-list { list-style: none; display: grid; gap: 16px; }
+.contact-list a { font-size: 19px; text-decoration: none; border-bottom: 1px solid var(--mute); }
+.contact-list a:hover { border-color: var(--ink); }
+.contact-list .label { display: block; margin-bottom: 2px; }
+
+footer { padding: 32px 0 48px; color: var(--mute); font-size: 13px; }
+
+/* ---------- Case study page ---------- */
+.cs-hero { padding: 72px var(--gutter) 40px; }
+.cs-hero .intro { max-width: 40em; color: var(--soft); font-size: 18px; }
+.cs-hero h1 {
+  font-family: "Archivo Black", sans-serif; font-weight: 400;
+  font-size: clamp(32px, 5vw, 52px); line-height: 1.05; margin: 10px 0 18px;
+}
+.cs-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 28px; }
+.cs-meta div { font-size: 15px; }
+.cs-cover { aspect-ratio: 16 / 9; }
+.cs-section { padding: 48px 0; }
+.cs-section p, .cs-section ul { max-width: 40em; }
+.cs-section ul { padding-left: 20px; }
+.placeholder-note { color: var(--mute); font-style: italic; }
+.back { display: inline-block; margin-top: 24px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .feature { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  section { padding: 56px 0; }
+  .nav ul { gap: 16px; }
+  .nav ul li.hide-sm { display: none; }
+  .hero { padding: 64px 0 48px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .video-row { grid-template-columns: 1fr; }
+  .screens { gap: 10px; }
+  .screens .thumb { border-radius: 10px; }
+}
+
+/* Looping video thumbnails (e.g. a prototype click-through) */
+.thumb video, .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Logo card: shows the dark version, swaps to the light version on hover */
+.thumb.swap { position: relative; }
+.thumb.swap img { position: absolute; inset: 0; transition: opacity .35s ease; }
+.thumb.swap img + img { opacity: 0; }
+.card:hover .thumb.swap img + img { opacity: 1; }
+
+
+/* Short-form (vertical) video row */
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reel { aspect-ratio: 9 / 16; background: var(--ph); overflow: hidden; }
+.reel .thumb { height: 100%; aspect-ratio: auto; }
+.reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 600px) { .reels { grid-template-columns: 1fr 1fr; gap: 8px; } }
+
+/* Illustration: rows of uncropped artwork. Each piece's flex value is its width/height ratio,
+   so every piece in a row ends up the same height and nothing gets cropped. */
+.art { display: grid; gap: 28px; }
+.art-row { display: flex; gap: 28px; align-items: flex-start; }
+.art-row figcaption { margin-top: 10px; font-size: 11px; }
+.art-row figure { margin: 0; min-width: 0; }
+.art-row img { width: 100%; height: auto; display: block; }
+.art-row.pair { width: calc((100% - 56px) * 0.6881 + 28px); } /* sized so row 2 matches row 1's height */
+@media (max-width: 600px) {
+  /* On phones, switch to two uncropped columns so pieces aren't tiny */
+  .art { display: block; column-count: 2; column-gap: 14px; }
+  .art-row, .art-row.pair { display: contents; }
+  .art-row figure { break-inside: avoid; margin-bottom: 14px; }
+  .art-row figcaption { font-size: 10px; letter-spacing: 0.1em; }
+}
+
+/* Logo covers drawn in SVG (Trove placeholder, Train Hard) */
+.thumb.cover { text-transform: none; letter-spacing: normal; }
+.thumb.cover svg { width: 100%; height: 100%; display: block; }
+
+/* Open Me When: click-through recording */
+.walkthrough { max-width: 900px; }
+.walkthrough video { width: 100%; display: block; background: #ffb8c2; }
