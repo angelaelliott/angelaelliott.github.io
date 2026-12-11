@@ -85,7 +85,8 @@ section { padding: 72px 0; }
   transform: scaleX(1.12); transform-origin: left;
   display: inline-block;
 }
-.hero .title { font-size: clamp(12px, 1.5vw, 15px); margin: 36px 0 14px; }
+.hero .title { font-size: clamp(12px, 1.5vw, 15px); margin: 36px 0 14px; line-height: 1.8; word-spacing: 0.35em; }
+.hero .title span { white-space: nowrap; }
 .hero .intro { max-width: 34em; color: var(--soft); font-size: 19px; }
 .hero .cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
 
