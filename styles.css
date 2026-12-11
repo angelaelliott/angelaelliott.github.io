@@ -61,7 +61,7 @@ section { padding: 72px 0; }
   display: flex; justify-content: space-between; align-items: center;
   height: 64px;
 }
-.nav .mark {
+.nav .mark { display: inline-flex; align-items: center;
   font-family: "Archivo Black", sans-serif; font-size: 15px;
   letter-spacing: 0.18em; text-decoration: none;
 }
@@ -193,7 +193,7 @@ footer { padding: 32px 0 48px; color: var(--mute); font-size: 13px; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   section { padding: 56px 0; }
-  .nav ul { gap: 16px; }
+  .nav ul { gap: 20px; }
   .nav ul li.hide-sm { display: none; }
   .hero { padding: 64px 0 48px; }
   .projects-grid { grid-template-columns: 1fr; }
@@ -218,22 +218,22 @@ footer { padding: 32px 0 48px; color: var(--mute); font-size: 13px; }
 .reel { aspect-ratio: 9 / 16; background: var(--ph); overflow: hidden; }
 .reel .thumb { height: 100%; aspect-ratio: auto; }
 .reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 600px) { .reels { grid-template-columns: 1fr 1fr; gap: 8px; } }
+@media (max-width: 600px) { .reels { grid-template-columns: 1fr 1fr; gap: 10px; } }
 
 /* Illustration: rows of uncropped artwork. Each piece's flex value is its width/height ratio,
    so every piece in a row ends up the same height and nothing gets cropped. */
-.art { display: grid; gap: 28px; }
-.art-row { display: flex; gap: 28px; align-items: flex-start; }
+.art { display: grid; gap: 16px; }
+.art-row { display: flex; gap: 16px; align-items: flex-start; }
 .art-row figcaption { margin-top: 10px; font-size: 11px; }
 .art-row figure { margin: 0; min-width: 0; }
 .art-row img { width: 100%; height: auto; display: block; }
 .art-row.pair { width: calc((100% - 56px) * 0.6881 + 28px); } /* sized so row 2 matches row 1's height */
+/* Desktop shows rows of three; phones show rows of two (same justified, uncropped layout) */
+.art-mobile { display: none; }
 @media (max-width: 600px) {
-  /* On phones, switch to two uncropped columns so pieces aren't tiny */
-  .art { display: block; column-count: 2; column-gap: 14px; }
-  .art-row, .art-row.pair { display: contents; }
-  .art-row figure { break-inside: avoid; margin-bottom: 14px; }
-  .art-row figcaption { font-size: 10px; letter-spacing: 0.1em; }
+  .art-desktop { display: none; }
+  .art-mobile { display: grid; }
+  .art, .art-row { gap: 10px; }
 }
 
 /* Logo covers drawn in SVG (Trove placeholder, Train Hard) */
@@ -243,3 +243,8 @@ footer { padding: 32px 0 48px; color: var(--mute); font-size: 13px; }
 /* Open Me When: click-through recording */
 .walkthrough { max-width: 900px; }
 .walkthrough video { width: 100%; display: block; background: #ffb8c2; }
+
+.nav-short { display: none; }
+@media (max-width: 600px) { .nav-long { display: none; } .nav-short { display: inline; } }
+
+.mark-star { width: 9px; height: 9px; fill: currentColor; margin: 0 0.32em 0 0.14em; }
